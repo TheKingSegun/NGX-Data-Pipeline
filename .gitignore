@@ -1,0 +1,22 @@
+# Never commit credentials
+config/gcp-key.json
+.env
+*.json.key
+
+# Data lake and dbt artifacts
+data/
+dbt/ngx_warehouse/target/
+dbt/ngx_warehouse/dbt_packages/
+dbt/ngx_warehouse/logs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Airflow local state
+logs/
+airflow.db
+airflow.cfg
+standalone_admin_password.txt

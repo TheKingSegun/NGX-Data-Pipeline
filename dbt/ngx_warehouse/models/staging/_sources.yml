@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Raw NGX OHLCV landed by the ingestion + load tasks. One row per ticker per trading day."
+    database: "{{ env_var('GCP_PROJECT', 'your-gcp-project') }}"
+    schema: "{{ env_var('BQ_RAW_DATASET', 'raw') }}"
+    tables:
+      - name: ngx_prices
+        description: "Daily open/high/low/close/volume per NGX ticker."
+        columns:
+          - name: trade_date
+            description: "Trading date (partition key)."
+            tests:
+              - not_null
+          - name: ticker
+            description: "NGX ticker symbol."
+            tests:
+              - not_null
+          - name: close
+            description: "Closing price in naira."
